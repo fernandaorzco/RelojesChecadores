@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Técnica de Tiempo</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+
+    body { background: #f3f5f7; color: #1f2933; font-size: 18px;}
+
+    header {
+      background: linear-gradient(135deg, #102a43, #1f4e79);
+      color: white;
+      padding: 45px 8%;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .logo { font-size: 2.4rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+    .subtitle { color: #d9e8f5; font-size: 1.05rem; margin-bottom: 20px; }
+
+    .hero p { line-height: 1.6; color: #eef5fb; margin-bottom: 24px; }
+
+    .hero-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .hero-card h3 { margin-bottom: 12px; color: white; }
+    .hero-card p { margin: 8px 0; font-size: 0.95rem; }
+
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .btn-primary { background: white; color: #102a43; }
+    .btn-secondary { background: #25d366; color: white; }
+
+    .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    section { padding: 45px 8%; }
+
+    .container { max-width: 1100px; margin: auto; }
+
+    .section-title {
+      font-size: 1.8rem;
+      color: #102a43;
+      margin-bottom: 25px;
+      border-left: 5px solid #1f4e79;
+      padding-left: 12px;
+    }
+
+    .intro {
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      line-height: 1.6;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      border-top: 4px solid #1f4e79;
+      transition: 0.25s;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 14px;
+      background: #edf4fb;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon svg {
+      width: 25px;
+      height: 25px;
+      stroke: #1f4e79;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .card h3 { color: #102a43; margin-bottom: 10px; font-size: 1.1rem; }
+    .card p { line-height: 1.5; font-size: 0.97rem; color: #4b5563; }
+
+    .models { background: #e8eef4; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    th, td { padding: 16px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+    th { background: #102a43; color: white; }
+
+    .contact {
+      background: #102a43;
+      color: white;
+    }
+
+    .contact .section-title { color: white; border-left-color: white; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 24px;
+      border-radius: 14px;
+    }
+
+    .contact-box p { margin-bottom: 12px; line-height: 1.5; }
+
+    footer {
+      background: #071a2d;
+      color: white;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      .hero, .contact-grid { grid-template-columns: 1fr; }
+      .services { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      header, section { padding: 35px 20px; }
+
+      .logo { font-size: 2rem; }
+
+      .services { grid-template-columns: 1fr; }
+
+      .buttons { flex-direction: column; }
+
+      .btn { text-align: center; }
+
+      table, thead, tbody, th, td, tr { display: block; }
+
+      thead { display: none; }
+
+      tr { border-bottom: 1px solid #ddd; padding: 10px 0; }
+
+      td { border: none; padding: 10px 16px; }
+
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: bold;
+        color: #102a43;
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="hero">
+    <div>
+      <h1 class="logo">Multi-Técnica de Tiempo</h1>
+      <div class="subtitle">Miguel Orozco García</div>
+
+      <p>
+        Servicio, venta, reparación y mantenimiento de relojes checadores industriales,
+        estampadores, foliadores y equipo de oficina.
+      </p>
+
+      <div class="buttons">
+        <a href="tel:5558155374" class="btn btn-primary">Llamar ahora</a>
+        <a href="https://wa.me/525580889015" target="_blank" class="btn btn-secondary">Enviar WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Atención especializada</h3>
+      <p>Servicio a domicilio.</p>
+      <p>Contratos de mantenimiento programado.</p>
+      <p>Venta de equipos nuevos y reconstruidos.</p>
+      <p>Servicio a toda la República Mexicana.</p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">Quiénes somos</h2>
+
+    <div class="intro">
+      <p>
+        En <strong>Multi-Técnica de Tiempo</strong> brindamos soluciones para empresas,
+        oficinas e instituciones que requieren equipos confiables para control de asistencia,
+        correspondencia y registro de tiempo. Ofrecemos venta, reparación, mantenimiento,
+        tarjetas, cintas y accesorios.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">Servicios</h2>
+
+    <div class="services">
+
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="12" y1="7" x2="12" y2="12"/>
+            <line x1="12" y1="12" x2="16" y2="14"/>
+          </svg>
+        </div>
+        <h3>Relojes checadores</h3>
+        <p>Venta y reparación de relojes checadores eléctricos, de batería, de cuerda y electrónicos de cuarzo.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 7l3-3 3 3-3 3z"/>
+            <path d="M10 14l-6 6"/>
+            <circle cx="10" cy="14" r="2"/>
+          </svg>
+        </div>
+        <h3>Mantenimiento</h3>
+        <p>Contratos, pólizas y servicios programados para empresas y oficinas.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10l9-7 9 7"/>
+            <path d="M5 10v9h14v-9"/>
+          </svg>
+        </div>
+        <h3>Servicio a domicilio</h3>
+        <p>Atención técnica a domicilio en Ciudad de México y servicio a toda la República Mexicana.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="3" width="14" height="18"/>
+            <line x1="8" y1="8" x2="16" y2="8"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+        </div>
+        <h3>Estampadores y foliadores</h3>
+        <p>Servicio para estampadores y foliadores de correspondencia y de velador en todas las marcas.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="6" width="18" height="12" rx="2"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <h3>Tarjetas y cintas</h3>
+        <p>Venta de tarjetas para control de asistencia, tarjeteros, cintas y cartuchos de cinta.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19 12a7 7 0 0 0-.1-1l2-1-2-4-2 1a7 7 0 0 0-1.7-1l-.3-2h-4l-.3 2a7 7 0 0 0-1.7 1l-2-1-2 4 2 1a7 7 0 0 0 0 2l-2 1 2 4 2-1a7 7 0 0 0 1.7 1l.3 2h4l.3-2a7 7 0 0 0 1.7-1l2 1 2-4-2-1c.1-.3.1-.7.1-1z"/>
+          </svg>
+        </div>
+        <h3>Equipos reconstruidos</h3>
+        <p>Venta de relojes nuevos y reconstruidos de diferentes marcas y modelos.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="models">
+  <div class="container">
+    <h2 class="section-title">Marcas y modelos</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Marca</th>
+          <th>Modelos</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td data-label="Marca">Amano</td>
+          <td data-label="Modelos">BX6000, BX3500, BX1500, PIX-200, TCX-21</td>
+        </tr>
+
+        <tr>
+          <td data-label="Marca">Acroprint</td>
+          <td data-label="Modelos">ES-700, ES-900, Seiko TP-50</td>
+        </tr>
+
+        <tr>
+          <td data-label="Marca">Targetmax</td>
+          <td data-label="Modelos">NT-3, NT-50, NT-20</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container">
+    <h2 class="section-title">Contacto</h2>
+
+    <div class="contact-grid">
+      <div class="contact-box">
+        <p><strong>Representante:</strong> Miguel Orozco García</p>
+        <p><strong>Dirección:</strong> Calle Ébano No. 18, Col. San José de los Cedros, Cuajimalpa de Morelos, Ciudad de México.</p>
+      </div>
+
+      <div class="contact-box">
+        <p><strong>Teléfono:</strong> 55 5815 5374 - 55 89065465</p>
+        <p><strong>WhatsApp:</strong> 55 8088 9015</p>
+        <p><strong>Atención:</strong> Servicio a domicilio y mantenimiento programado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Multi-Técnica de Tiempo | Servicio, venta y mantenimiento
+</footer>
+
+</body>
+</html>
